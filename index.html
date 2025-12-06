@@ -1,0 +1,51 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Anonymous Pasteboard</title>
+  <style>
+    body { font-family: Arial; margin:0; padding:0; display:flex; height:100vh; background:#f2f2f2; color:#000; }
+    #paperArea { width:55%; background:#fff; padding:20px; overflow-y:auto; }
+    #pasteInput { width:100%; height:120px; padding:10px; border-radius:8px; border:1px solid #ccc; margin-bottom:10px; }
+    #postPasteBtn { padding:10px 20px; border:none; border-radius:8px; background:#e0e0e0; cursor:pointer; margin-bottom:20px; }
+    .pasteBox { background:#fffdf7; border:1px solid #ccc; border-radius:10px; padding:15px; margin-bottom:15px; cursor:pointer; }
+    .pasteBox:hover { background:#f0f0f0; }
+    .pasteTitle { font-weight:bold; margin-bottom:5px; }
+    #openPasteArea { width:45%; background:#fffdf7; padding:20px; overflow-y:auto; }
+    .paper { background:#fff; padding:25px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); white-space:pre-wrap; font-family:'Times New Roman', serif; font-size:18px; line-height:1.5; }
+    #adminSlide { position:fixed; top:10px; right:10px; width:40px; height:40px; background:#fff; border:2px solid #000; border-radius:4px; cursor:pointer; overflow:hidden; transition:0.3s; z-index:1000; }
+    #adminContent { display:none; padding:10px; }
+  </style>
+</head>
+<body>
+
+<div id="paperArea">
+  <h2>Pasteboard</h2>
+  <textarea id="pasteInput" placeholder="Write a paste..."></textarea>
+  <button id="postPasteBtn">Post Paste</button>
+  <div id="pasteBoxes"></div>
+</div>
+
+<div id="openPasteArea">
+  <h2>Opened Paste</h2>
+  <div id="openedPaste" class="paper">No paste selected.</div>
+</div>
+
+<div id="adminSlide">
+  <div id="adminContent">
+    <h3>Admin Panel</h3>
+    <input type="password" id="adminPass" placeholder="Admin password" style="width:100%; padding:5px; margin-bottom:5px;">
+    <button id="loginAdminBtn">Login</button>
+    <hr>
+    <input type="text" id="newAdmin" placeholder="New admin username" style="width:100%; padding:5px; margin-top:5px; margin-bottom:5px;">
+    <button id="addAdminBtn">Add Admin</button>
+  </div>
+</div>
+
+<script>
+let isAdmin=false;
+let ownerPassword='mori';
+
+function loadPastes(){
+  let data=JSON.parse(l
